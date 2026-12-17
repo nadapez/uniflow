@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.1",
+    "@lucide/vue": "^1.93.0",
     "reka-ui": "^2.12.0",
     "vue": "^3.5.47"
   },
