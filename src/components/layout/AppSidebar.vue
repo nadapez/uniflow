@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { ref } from "vue";
 import TreeItem from "../tree/TreeItem.vue";
+
 import { getRootNodes, type TreeNode } from "../../models/treeModel";
 
+defineProps<{
+    selectedId: string | null;
+}>();
+
+const emit = defineEmits<{
+    select: [node: TreeNode];
+}>();
+
 const roots = getRootNodes();
-
-const selectedNode = ref<TreeNode | null>(null);
-
-function handleSelect(node: TreeNode) {
-    selectedNode.value = node;
-    console.log("Selected:", node);
-}
 </script>
 
 <template>
@@ -25,8 +26,8 @@ function handleSelect(node: TreeNode) {
                 v-for="node in roots"
                 :key="node.id"
                 :node="node"
-                :selected-id="selectedNode?.id"
-                @select="handleSelect"
+                :selected-id="selectedId"
+                @select="emit('select', $event)"
             />
         </div>
     </aside>

@@ -1,42 +1,57 @@
 <script setup lang="ts">
-import AppHeader from '../components/layout/AppHeader.vue'
-import AppSidebar from '../components/layout/AppSidebar.vue'
-import AppFooter from '../components/layout/AppFooter.vue'
+import { ref } from "vue";
+
+import AppHeader from "../components/layout/AppHeader.vue";
+import AppSidebar from "../components/layout/AppSidebar.vue";
+import AppFooter from "../components/layout/AppFooter.vue";
+import AppWorkspace from "../components/layout/AppWorkspace.vue";
+
+import type { TreeNode } from "../models/treeModel";
+
+const selectedNode = ref<TreeNode | null>(null);
+
+function selectNode(node: TreeNode) {
+    selectedNode.value = node;
+}
 </script>
 
 <template>
-  <div class="app-layout">
-    <AppHeader />
-    <AppSidebar />
+    <div class="app-layout">
+        <AppHeader />
 
-    <main class="main-content">
-      <slot />
-    </main>
+        <AppSidebar
+            :selected-id="selectedNode?.id ?? null"
+            @select="selectNode"
+        />
 
-    <AppFooter />
-  </div>
+        <main class="main-content">
+            <AppWorkspace :node="selectedNode" @select="selectNode" />
+        </main>
+
+        <AppFooter />
+    </div>
 </template>
 
 <style>
 .app-layout {
-  display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  grid-template-rows: 60px minmax(0, 1fr) 36px;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: 60px minmax(0, 1fr) 36px;
 
-  grid-template-areas:
-    "header header"
-    "sidebar main"
-    "footer footer";
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
 
-  height: 100vh;
-  overflow: hidden;
+    height: 100vh;
+    overflow: hidden;
 }
 
 .main-content {
-  grid-area: main;
-  overflow: auto;
-  min-width: 0;
-  padding: 24px;
-  background: #f8fafc;
+    grid-area: main;
+    overflow-y: auto;
+    min-width: 0;
+    padding: 24px;
+    background: #f8fafc;
 }
 </style>

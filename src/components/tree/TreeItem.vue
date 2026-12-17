@@ -1,15 +1,14 @@
 <script setup lang="ts">
+import { computed, ref } from "vue";
 import {
     Folder,
     FolderOpen,
     FileText,
     Layers,
-    Clock,
     ChevronRight,
     ChevronDown,
 } from "@lucide/vue";
 
-import { computed, ref } from "vue";
 import { getChildren, type TreeNode } from "../../models/treeModel";
 
 const props = defineProps<{
@@ -23,37 +22,11 @@ const emit = defineEmits<{
 
 const expanded = ref(false);
 
-const children = computed(() => {
-    return getChildren(props.node.id);
-});
+const children = computed(() => getChildren(props.node.id));
 
 const hasChildren = computed(() => children.value.length > 0);
 
-function toggle() {
-    if (hasChildren.value) {
-        expanded.value = !expanded.value;
-    }
-
-    emit("select", props.node);
-}
-
-function selectChild(node: TreeNode) {
-    emit("select", node);
-}
-
-function iconName(type: TreeNode["type"]) {
-    switch (type) {
-        case "root":
-            return "folder";
-        case "collection":
-            return "layers";
-        case "folder":
-            return "folder";
-        case "note":
-        case "item":
-            return "file-text";
-    }
-}
+const isSelected = computed(() => props.selectedId === props.node.id);
 
 const nodeIcon = computed(() => {
     switch (props.node.type) {
@@ -68,42 +41,59 @@ const nodeIcon = computed(() => {
             return FileText;
     }
 });
+
+function toggleExpanded() {
+    if (hasChildren.value) {
+        expanded.value = !expanded.value;
+    }
+}
+
+function handleNodeClick() {
+    if (isSelected.value) {
+        toggleExpanded();
+    } else {
+        emit("select", props.node);
+    }
+}
 </script>
 
 <template>
     <div class="tree-node">
         <div
             class="tree-row"
-            :class="{ selected: selectedId === node.id }"
-            @click="toggle"
+            :class="{ selected: isSelected }"
+            @click="handleNodeClick"
         >
-            <span class="tree-chevron">
-              <component
-                v-if="hasChildren"
-                :is="expanded ? ChevronDown : ChevronRight"
-                :size="14"
-              />
-            </span>
+            <!-- Expansion control -->
+            <button
+                class="tree-chevron"
+                :class="{ invisible: !hasChildren }"
+                aria-label="Expand or collapse"
+                @click.stop="toggleExpanded"
+            >
+                <component
+                    :is="expanded ? ChevronDown : ChevronRight"
+                    :size="14"
+                />
+            </button>
 
-            <component
-              :is="nodeIcon"
-              :size="16"
-              :stroke-width="1.8"
-              class="tree-icon"
-            />
+            <!-- Node icon -->
+            <component :is="nodeIcon" :size="16" class="tree-icon" />
 
+            <!-- Node label -->
             <span class="tree-label">
-              {{ node.label }}
+                {{ node.label }}
             </span>
         </div>
 
+        <!-- Recursive children -->
         <div v-if="expanded && hasChildren" class="tree-children">
             <TreeItem
                 v-for="child in children"
                 :key="child.id"
                 :node="child"
                 :selected-id="selectedId"
-                @select="selectChild"
+                @select="emit('select', $event)"
             />
         </div>
     </div>
@@ -131,20 +121,37 @@ const nodeIcon = computed(() => {
 }
 
 .tree-chevron {
-    width: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    background: transparent;
     color: #94a3b8;
-    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.tree-chevron.invisible {
+    visibility: hidden;
+    cursor: default;
 }
 
 .tree-icon {
-    font-size: 11px;
+    flex-shrink: 0;
     color: #64748b;
+}
+
+.selected .tree-icon {
+    color: #3730a3;
 }
 
 .tree-label {
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 .tree-children {
