@@ -107,17 +107,17 @@ function handleNodeClick() {
     padding: 7px 8px;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 13px;
-    color: #475569;
+    /* font-size: 13px; */
+    color: hsl(200, 80%, 80%);
 }
 
 .tree-row:hover {
-    background: #f1f5f9;
+    background: var(--color-bg-card);
 }
 
 .tree-row.selected {
-    background: #e0e7ff;
-    color: #3730a3;
+    background: var(--color-bg-card-hover);
+    color: #111111;
 }
 
 .tree-chevron {
@@ -141,11 +141,11 @@ function handleNodeClick() {
 
 .tree-icon {
     flex-shrink: 0;
-    color: #64748b;
+    color: hsl(210, 60%, 10%);
 }
 
 .selected .tree-icon {
-    color: #3730a3;
+    color: var(--color-tree-icon);
 }
 
 .tree-label {

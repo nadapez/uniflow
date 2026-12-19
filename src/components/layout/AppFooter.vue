@@ -12,9 +12,9 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 24px;
-    background: white;
-    border-top: 1px solid #e2e8f0;
-    color: #64748b;
+    background: var(--color-bg-default);
+    border-top: 1px solid var(--color-border-card);
+    color: var(--color-text-secondary);
     font-size: 12px;
 }
 </style>

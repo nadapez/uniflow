@@ -17,8 +17,7 @@ const roots = getRootNodes();
 <template>
     <aside class="app-sidebar">
         <div class="sidebar-heading">
-            <h3>Explorer</h3>
-            <button title="Add new item">+</button>
+            <button class="add-btn" @click="emit('create')" title="Add new item">+</button>
         </div>
 
         <div class="tree-container">
@@ -36,8 +35,8 @@ const roots = getRootNodes();
 <style scoped>
 .app-sidebar {
     grid-area: sidebar;
-    background: white;
-    border-right: 1px solid #e2e8f0;
+    background: var(--color-bg-default);
+    border-right: 1px solid var(--color-border-card);
     padding: 16px 10px;
     overflow-y: auto;
 }
@@ -46,7 +45,7 @@ const roots = getRootNodes();
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 8px 14px;
+    padding: -10px 8px 14px;
 }
 
 .sidebar-heading h3 {
@@ -65,5 +64,12 @@ const roots = getRootNodes();
     display: flex;
     flex-direction: column;
     gap: 3px;
+}
+
+.add-btn {
+    border: 1px solid var(--color-border-card);
+    background: var(--color-bg-card-hover);
+    cursor: pointer;
+    font-size: 20px;
 }
 </style>

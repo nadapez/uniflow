@@ -18,12 +18,10 @@ function selectNode(node: TreeNode) {
 <template>
     <div class="app-layout">
         <AppHeader />
-
         <AppSidebar
             :selected-id="selectedNode?.id ?? null"
             @select="selectNode"
         />
-
         <main class="main-content">
             <AppWorkspace :node="selectedNode" @select="selectNode" />
         </main>
@@ -51,7 +49,11 @@ function selectNode(node: TreeNode) {
     grid-area: main;
     overflow-y: auto;
     min-width: 0;
-    padding: 24px;
-    background: #f8fafc;
+    height: 100%;      /* Asegura que ocupe todo el alto de la celda */
+    padding: 0;        /* Elimina cualquier padding por defecto */
+    margin: 0;         /* Elimina cualquier margen por defecto */
+    background: none;  /* Deja que AppWorkspace maneje el fondo */
+    display: flex;     /* Permite que el hijo crezca */
+    flex-direction: column;
 }
 </style>

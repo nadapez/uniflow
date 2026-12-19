@@ -94,23 +94,35 @@ function iconFor(node: TreeNode) {
 </template>
 
 <style scoped>
+
 .workspace {
+    background: var(--color-bg-main);
     min-height: 100%;
+    color: var(--color-text-main);
 }
 
 .workspace-header {
-    margin-bottom: 28px;
+    /*margin-bottom: 3em;*/
+    padding: 3em;
 }
 
 .workspace-header h1 {
-    font-size: 24px;
+    /* font-size: 3em; */
     margin: 0 0 6px;
 }
 
 .workspace-header p {
-    font-size: 13px;
-    color: #64748b;
+    color: var(--color-text-secondary);
     text-transform: capitalize;
+}
+
+.note-content {
+    padding: 24px;
+    background: var(--color-bg-content);
+    color: var(--color-text-content);
+    margin: 2em;
+    border-radius: 3px;
+    font-size: 1.4em;
 }
 
 .children-list {
@@ -124,22 +136,15 @@ function iconFor(node: TreeNode) {
     align-items: center;
     gap: 12px;
     padding: 14px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-border-card);
     border-radius: 8px;
-    background: white;
+    background: var(--color-bg-card);
     cursor: pointer;
-    color: #475569;
+    color: var(--color-text-card);
 }
 
 .child-item:hover {
-    background: #f1f5f9;
-}
-
-.note-content {
-    padding: 24px;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    background: var(--color-bg-card-hover);
 }
 
 .note-content pre {
