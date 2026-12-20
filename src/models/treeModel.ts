@@ -1,4 +1,3 @@
-
 export type NodeType =
   | 'root'
   | 'folder'

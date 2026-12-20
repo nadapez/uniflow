@@ -17,7 +17,13 @@ const roots = getRootNodes();
 <template>
     <aside class="app-sidebar">
         <div class="sidebar-heading">
-            <button class="add-btn" @click="emit('create')" title="Add new item">+</button>
+            <button
+                class="add-btn"
+                @click="emit('create')"
+                title="Add new item"
+            >
+                +
+            </button>
         </div>
 
         <div class="tree-container">
