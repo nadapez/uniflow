@@ -20,6 +20,12 @@ const isContainer = computed(
         ["root", "folder", "collection"].includes(props.node.type),
 );
 
+function get_summary(node: TreeNode): string {
+    return `This is mock content for ${node.label}.
+\nMore details will be displayed here.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit.\n`
+
+}
+
 // Temporary content for demonstration
 const mockContent: Record<string, string> = {
     "note-1":
@@ -38,7 +44,8 @@ const content = computed(() => {
 
     return (
         mockContent[props.node.id] ??
-        `This is mock content for ${props.node.label}.`
+        `This is mock content for ${props.node.label}.
+  \nMore details will be displayed here.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit.\nSed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.\nExcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\nCurabitur pretium tincidunt lacus. Nulla gravida orci a odio.\nNullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.\n\nInteger in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula.\nDonec lobortis risus a elit. Etiam tempor.\n\nUt ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam.\nMaecenas fermentum consequat mi. Donec fermentum.\nPellentesque malesuada nulla a mi.\nDuis sapien sem, aliquet nec, commodo eget, consequat quis, neque.\nAliquam faucibus, elit ut dictum aliquet, felis nisl adipiscing sapien, sed malesuada diam lacus eget erat.\n\nCras mollis scelerisque nunc. Nullam arcu. Aliquam consequat. Curabitur augue lorem, dapibus quis, laoreet et, pretium ac, nisi.\nAenean magna nisl, mollis quis, molestie eu, feugiat in, orci. In hac habitasse platea dictumst.`
     );
 });
 
@@ -74,12 +81,14 @@ function iconFor(node: TreeNode) {
                 <div
                     v-for="child in children"
                     :key="child.id"
-                    class="child-item"
+                    class="child-item-card"
                     @click="emit('select', child)"
                 >
-                    <component :is="iconFor(child)" :size="20" />
-
-                    <span>{{ child.label }}</span>
+                    <div class="child-item-title">
+                        <component :is="iconFor(child)" :size="20" />
+                        <span>{{ child.label }}</span>
+                    </div>
+                    <div class="child-item-text">{{ get_summary(child) }}</div>
                 </div>
 
                 <p v-if="children.length === 0">This folder is empty.</p>
@@ -94,21 +103,23 @@ function iconFor(node: TreeNode) {
 </template>
 
 <style scoped>
-
 .workspace {
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
     background: var(--color-bg-main);
-    min-height: 100%;
     color: var(--color-text-main);
 }
 
 .workspace-header {
     /*margin-bottom: 3em;*/
-    padding: 3em;
+    margin: 0;
 }
 
 .workspace-header h1 {
     /* font-size: 3em; */
-    margin: 0 0 6px;
+    margin: 0;
 }
 
 .workspace-header p {
@@ -126,21 +137,33 @@ function iconFor(node: TreeNode) {
 }
 
 .children-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    padding: 0;
 }
 
-.child-item {
+.child-item-title {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px;
-    border: 1px solid var(--color-border-card);
-    border-radius: 8px;
+}
+
+.child-item-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 16px;
     background: var(--color-bg-card);
-    cursor: pointer;
-    color: var(--color-text-card);
+    border-radius: 8px;
+    border: 1px solid var(--color-border-card);
+    transition: background-color 0.2s ease;
+}
+
+.child-item-text {
+    color: var(--color-text-secondary);
+    font-size: 0.9em;
+    line-height: 1.5;
 }
 
 .child-item:hover {
