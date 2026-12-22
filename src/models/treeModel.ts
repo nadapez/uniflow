@@ -1,9 +1,4 @@
-export type NodeType =
-  | 'root'
-  | 'folder'
-  | 'collection'
-  | 'note'
-  | 'item'
+export type NodeType = keyof typeof NODE_TYPES
 
 export interface TreeNode {
   id: string
