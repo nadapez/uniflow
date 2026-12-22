@@ -141,11 +141,11 @@ function handleNodeClick() {
 
 .tree-icon {
     flex-shrink: 0;
-    color: hsl(210, 60%, 10%);
+    color: hsl(210, 80%, 65%);
 }
 
 .selected .tree-icon {
-    color: var(--color-tree-icon);
+    color:  hsl(210, 80%, 15%);
 }
 
 .tree-label {
