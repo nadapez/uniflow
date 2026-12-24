@@ -4,9 +4,9 @@
 Knowledge Base Dashboard built with Vue 3 (`<script setup>`), TypeScript, and Vite for browsing and managing hierarchical notes, folders, and collections. State is local to Vue reactivity, and tree data lives in-memory via TypeScript models.
 
 ## Commands
-- **Install:** `npm install`
-- **Dev server:** `npm run dev`
-- **Type-check & build:** `npm run build` (verify `vue-tsc` / TypeScript errors before finishing)
+- **Install:** `pnpm install`
+- **Dev server:** `pnpm dev`
+- **Type-check & build:** `pnpm run build` (verify `vue-tsc` / TypeScript errors before finishing)
 - **Test / Lint:** Add exact scripts here once configured in `package.json`.
 
 ## Architecture & Key Files
