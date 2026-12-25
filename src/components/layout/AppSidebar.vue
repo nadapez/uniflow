@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { provide } from "vue";
 import TreeItem from "../tree/TreeItem.vue";
 
-import type { TreeNode } from "../../models/treeModel";
+import { treeModelKey, type TreeNode } from "../../models/treeModel";
 import { treeModel } from "../../models/treeModelMock";
 
 defineProps<{
@@ -11,6 +12,8 @@ defineProps<{
 const emit = defineEmits<{
     select: [node: TreeNode];
 }>();
+
+provide(treeModelKey, treeModel);
 
 const roots = treeModel.getRootNodes();
 </script>

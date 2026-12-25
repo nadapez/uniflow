@@ -1,3 +1,5 @@
+import type { InjectionKey } from 'vue'
+
 export type NodeType =
   | 'root'
   | 'folder'
@@ -18,3 +20,5 @@ export interface TreeModel {
   getChildren(nodeId: string): TreeNode[]
   getNode(nodeId: string): TreeNode | undefined
 }
+
+export const treeModelKey: InjectionKey<TreeModel> = Symbol('TreeModel')

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, inject, ref } from "vue";
 import {
     Folder,
     FolderOpen,
@@ -9,8 +9,7 @@ import {
     ChevronDown,
 } from "@lucide/vue";
 
-import type { TreeNode } from "../../models/treeModel";
-import { treeModel } from "../../models/treeModelMock";
+import { treeModelKey, type TreeNode } from "../../models/treeModel";
 
 const props = defineProps<{
     node: TreeNode;
@@ -20,6 +19,12 @@ const props = defineProps<{
 const emit = defineEmits<{
     select: [node: TreeNode];
 }>();
+
+const treeModel = inject(treeModelKey);
+
+if (!treeModel) {
+    throw new Error("TreeItem requires a TreeModel provided by AppSidebar.");
+}
 
 const expanded = ref(false);
 
