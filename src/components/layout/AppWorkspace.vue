@@ -2,7 +2,8 @@
 import { computed } from "vue";
 import { FileText, Folder, Layers } from "@lucide/vue";
 
-import { getChildren, type TreeNode } from "../../models/treeModel";
+import type { TreeNode } from "../../models/treeModel";
+import { treeModel } from "../../models/treeModelMock";
 
 const props = defineProps<{
     node: TreeNode | null;
@@ -12,7 +13,9 @@ const emit = defineEmits<{
     select: [node: TreeNode];
 }>();
 
-const children = computed(() => (props.node ? getChildren(props.node.id) : []));
+const children = computed(() =>
+    props.node ? treeModel.getChildren(props.node.id) : [],
+);
 
 const isContainer = computed(
     () =>

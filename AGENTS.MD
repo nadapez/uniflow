@@ -29,7 +29,8 @@ Do not implement future architectural layers prematurely. Keep the current proto
 - `src/layouts/MainLayout.vue` — Page shell combining header, sidebar, workspace, and footer.
 - `src/components/layout/` — Header, sidebar, workspace, and footer components.
 - `src/components/tree/TreeItem.vue` — Recursive tree node renderer.
-- `src/models/treeModel.ts` — Tree types, mock/initial data, and tree query logic.
+- `src/models/treeModel.ts` — Tree types and the `TreeModel` interface.
+- `src/models/treeModelMock.ts` — In-memory `TreeNodelMock` implementation of `TreeModel`.
 - `src/assets/` & `src/style.css` — Theme variables and global styles.
 
 ## Guidelines & Boundaries
