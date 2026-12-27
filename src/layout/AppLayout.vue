@@ -1,30 +1,19 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import AppHeader from "./AppHeader.vue";
+import AppSidebar from "./AppSidebar.vue";
+import AppFooter from "./AppFooter.vue";
+import AppMain from "./AppMain.vue";
+import { useTreeSelectionStore } from "../stores/treeSelection";
 
-import AppHeader from "../components/layout/AppHeader.vue";
-import AppSidebar from "../components/layout/AppSidebar.vue";
-import AppFooter from "../components/layout/AppFooter.vue";
-import AppWorkspace from "../components/layout/AppWorkspace.vue";
-
-import type { TreeNode } from "../models/treeModel";
-
-const selectedNode = ref<TreeNode | null>(null);
-
-function selectNode(node: TreeNode) {
-    selectedNode.value = node;
-}
+// Define the treeId for the sidebar tree
+const treeId = 'sidebar-tree';
 </script>
 
 <template>
     <div class="app-layout">
         <AppHeader />
-        <AppSidebar
-            :selected-id="selectedNode?.id ?? null"
-            @select="selectNode"
-        />
-        <main class="main-content">
-            <AppWorkspace :node="selectedNode" @select="selectNode" />
-        </main>
+        <AppSidebar :tree-id="treeId" />
+        <AppMain :node="useTreeSelectionStore().selected[treeId]" />
         <AppFooter />
     </div>
 </template>
