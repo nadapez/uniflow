@@ -1,4 +1,4 @@
-import type { TreeModel, TreeNode } from './treeModel'
+import type { TreeModel, TreeNode } from './tree-model'
 
 const nodes: TreeNode[] = [
   // Root entries
@@ -86,7 +86,7 @@ const nodes: TreeNode[] = [
   }
 ]
 
-export class TreeNodelMock implements TreeModel {
+export class TreeModelMock implements TreeModel {
   getRootNodes(): TreeNode[] {
     return nodes.filter(node => node.type === 'root')
   }

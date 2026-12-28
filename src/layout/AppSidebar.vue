@@ -1,22 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { useTreeSelectionStore } from '../stores/treeSelection';
 import TreeItem from "../features/tree/TreeItem.vue";
-import AppMain from "./AppMain.vue";
-import { getRootNodes, type TreeNode } from "../models/treeModel";
 
 const props = defineProps<{
     treeId: string;
 }>();
 
-const store = useTreeSelectionStore();
-const roots = getRootNodes();
-
-function handleSelect(node: TreeNode) {
-    store.selectNode(props.treeId, node);
-}
-
-const selectedNode = computed(() => store.selected[props.treeId] ?? null);
 </script>
 
 <template>

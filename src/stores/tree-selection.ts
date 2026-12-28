@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import type { TreeNode } from '../models/treeModel';
+import type { TreeNode } from '../models/tree-model';
 
 export const useTreeSelectionStore = defineStore('treeSelection', {
   state: () => ({

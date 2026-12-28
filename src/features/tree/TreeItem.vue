@@ -9,7 +9,8 @@ import {
     ChevronDown,
 } from "@lucide/vue";
 
-import { getChildren, type TreeNode } from "../../models/treeModel";
+import { TreeModelMock } from "../../models/tree-model-mock";
+import type { TreeNode } from "../../models/tree-model";
 
 const props = defineProps<{
     node: TreeNode;
@@ -21,13 +22,9 @@ const emit = defineEmits<{
 }>();
 
 const expanded = ref(false);
-
 const children = computed(() => getChildren(props.node.id));
-
 const hasChildren = computed(() => children.value.length > 0);
-
 const isSelected = computed(() => props.selectedId === props.node.id);
-
 const nodeIcon = computed(() => {
     switch (props.node.type) {
         case "root":
